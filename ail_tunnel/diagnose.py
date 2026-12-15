@@ -23,8 +23,10 @@ def read_minidump_exception(path):
     for i in range(nstreams):
         stype, _size, rva = struct.unpack_from("<III", d, dir_rva + i * 12)
         if stype == 6:  # Exception stream
+            # MINIDUMP_EXCEPTION_STREAM: ThreadId(4) + Alignment(4) +
+            #   ExceptionRecord{Code(4), Flags(4), Record(8), Address(4), NumParams(4)}
             code = struct.unpack_from("<I", d, rva + 8)[0]
-            address = struct.unpack_from("<I", d, rva + 8 + 12)[0]
+            address = struct.unpack_from("<I", d, rva + 8 + 4 + 4 + 8)[0]
             return code, address, _EXC_NAMES.get(code, hex(code))
     return None
 
