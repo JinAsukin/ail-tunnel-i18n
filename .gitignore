@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+# game assets / personal data must never be committed
+*.snl
+*.ttf
+*.ttc
+*.dmp
+translations*.json
+index.json
